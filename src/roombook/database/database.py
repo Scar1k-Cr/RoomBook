@@ -2,15 +2,22 @@
 import sqlite3
 from pathlib import Path
 
-BASE_DIR = Path(__file__).parent  # Папка проекта
-SCHEMA_PATH = BASE_DIR / "schema.sql"  # Файл SQL-схемы
-DB_PATH = BASE_DIR / "room_book.db"  # Файл базы данных
+BASE_DIR = Path(__file__).parent
+SCHEMA_PATH = BASE_DIR / "schema.sql"
+DB_PATH = BASE_DIR / "room_book.db"
 
 
 # Инициализация базы данных
 def init_db():
+
+    # Проверяем, существует ли база данных
+    if DB_PATH.exists():
+        print("\nБаза данных уже существует.")
+        return
+
+    # Читаем SQL-код
     with open(SCHEMA_PATH, encoding="utf-8") as f:
-        script = f.read()  # Читаем SQL-код
+        script = f.read()
 
     conn = sqlite3.connect(DB_PATH)
 
@@ -21,7 +28,7 @@ def init_db():
     finally:
         conn.close()
 
-    print("\n\nБаза данных создана.")
+    print("\nБаза данных создана.")
 
 
 # Вывод всех таблиц при запуске этого файла
@@ -50,4 +57,5 @@ if __name__ == "__main__":
 
         for table in tables:
             print(table)
+
 
