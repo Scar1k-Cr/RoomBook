@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<records>
+    <record>
+        <form_id>1</form_id>
+        <datastart>2026-11-01 10:00</datastart>
+        <dataend>2026-11-01 12:00</dataend>
+        <status>pending</status>
+        <user>
+            <user_id>1</user_id>
+            <name>Ivan</name>
+            <surname>Petrov</surname>
+            <patronymic>Sergeevich</patronymic>
+            <password_hash>hash_ivan_123</password_hash>
+            <user_role>1</user_role>
+        </user>
+        <room_type>
+            <room_type_id>2</room_type_id>
+            <name>Conference room</name>
+            <description>Room for meetings and negotiations</description>
+        </room_type>
+    </record>
+    <record>
+        <form_id>2</form_id>
+        <datastart>2026-11-03 09:00</datastart>
+        <dataend>2026-11-03 18:00</dataend>
+        <status>accepted</status>
+        <user>
+            <user_id>2</user_id>
+            <name>Anna</name>
+            <surname>Smirnova</surname>
+            <patronymic>Ivanovna</patronymic>
+            <password_hash>hash_anna_456</password_hash>
+            <user_role>1</user_role>
+        </user>
+        <room_type>
+            <room_type_id>1</room_type_id>
+            <name>Office</name>
+            <description>Office room for individual or small team work</description>
+        </room_type>
+    </record>
+    <record>
+        <form_id>3</form_id>
+        <datastart>2026-11-05 14:00</datastart>
+        <dataend>2026-11-05 17:00</dataend>
+        <status>rejected</status>
+        <user>
+            <user_id>3</user_id>
+            <name>Pavel</name>
+            <surname>Sidorov</surname>
+            <patronymic />
+            <password_hash>hash_pavel_789</password_hash>
+            <user_role>1</user_role>
+        </user>
+        <room_type>
+            <room_type_id>3</room_type_id>
+            <name>Event hall</name>
+            <description>Large room for presentations and events</description>
+        </room_type>
+    </record>
+    <record>
+        <form_id>4</form_id>
+        <datastart>2026-11-10 11:00</datastart>
+        <dataend>2026-11-10 13:00</dataend>
+        <status>pending</status>
+        <user>
+            <user_id>2</user_id>
+            <name>Anna</name>
+            <surname>Smirnova</surname>
+            <patronymic>Ivanovna</patronymic>
+            <password_hash>hash_anna_456</password_hash>
+            <user_role>1</user_role>
+        </user>
+        <room_type>
+            <room_type_id>2</room_type_id>
+            <name>Conference room</name>
+            <description>Room for meetings and negotiations</description>
+        </room_type>
+    </record>
+    <record>
+        <form_id>5</form_id>
+        <datastart>2026-11-12 09:00</datastart>
+        <dataend>2026-11-12 17:00</dataend>
+        <status>accepted</status>
+        <user>
+            <user_id>1</user_id>
+            <name>Ivan</name>
+            <surname>Petrov</surname>
+            <patronymic>Sergeevich</patronymic>
+            <password_hash>hash_ivan_123</password_hash>
+            <user_role>1</user_role>
+        </user>
+        <room_type>
+            <room_type_id>1</room_type_id>
+            <name>Office</name>
+            <description>Office room for individual or small team work</description>
+        </room_type>
+    </record>
+    <record>
+        <form_id>6</form_id>
+        <datastart>2026-12-01 10:00</datastart>
+        <dataend>2026-12-01 12:00</dataend>
+        <status>accepted</status>
+        <user>
+            <user_id>5</user_id>
+            <name>Кирилл</name>
+            <surname>Б</surname>
+            <patronymic>В</patronymic>
+            <password_hash>5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5</password_hash>
+            <user_role>1</user_role>
+        </user>
+        <room_type>
+            <room_type_id>2</room_type_id>
+            <name>Conference room</name>
+            <description>Room for meetings and negotiations</description>
+        </room_type>
+    </record>
+</records>
