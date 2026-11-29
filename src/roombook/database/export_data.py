@@ -63,7 +63,12 @@ def get_data_from_database(table_name: str) -> list:
 
         for row in table_rows:
 
-            item = dict(row)
+            # Исключаем хеш пароля из основной записи
+            item = {
+                key: value
+                for key, value in dict(row).items()
+                if key != "password_hash"
+            }
 
             for foreign_key in foreign_keys:
 
@@ -95,7 +100,14 @@ def get_data_from_database(table_name: str) -> list:
                     related_row = cursor.fetchone()
 
                     if related_row is not None:
-                        item[new_key] = dict(related_row)
+
+                        # Исключаем хеш пароля из связанной записи
+                        item[new_key] = {
+                            key: value
+                            for key, value in dict(related_row).items()
+                            if key != "password_hash"
+                        }
+
                     else:
                         item[new_key] = None
 

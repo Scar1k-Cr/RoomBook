@@ -7,7 +7,6 @@
     name: Ivan
     surname: Petrov
     patronymic: Sergeevich
-    password_hash: hash_ivan_123
     user_role: 1
   room_type:
     room_type_id: 2
@@ -22,7 +21,6 @@
     name: Anna
     surname: Smirnova
     patronymic: Ivanovna
-    password_hash: hash_anna_456
     user_role: 1
   room_type:
     room_type_id: 1
@@ -37,7 +35,6 @@
     name: Pavel
     surname: Sidorov
     patronymic: null
-    password_hash: hash_pavel_789
     user_role: 1
   room_type:
     room_type_id: 3
@@ -52,7 +49,6 @@
     name: Anna
     surname: Smirnova
     patronymic: Ivanovna
-    password_hash: hash_anna_456
     user_role: 1
   room_type:
     room_type_id: 2
@@ -67,7 +63,6 @@
     name: Ivan
     surname: Petrov
     patronymic: Sergeevich
-    password_hash: hash_ivan_123
     user_role: 1
   room_type:
     room_type_id: 1
@@ -82,7 +77,6 @@
     name: Кирилл
     surname: Б
     patronymic: В
-    password_hash: 5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5
     user_role: 1
   room_type:
     room_type_id: 2

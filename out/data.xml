@@ -10,7 +10,6 @@
             <name>Ivan</name>
             <surname>Petrov</surname>
             <patronymic>Sergeevich</patronymic>
-            <password_hash>hash_ivan_123</password_hash>
             <user_role>1</user_role>
         </user>
         <room_type>
@@ -29,7 +28,6 @@
             <name>Anna</name>
             <surname>Smirnova</surname>
             <patronymic>Ivanovna</patronymic>
-            <password_hash>hash_anna_456</password_hash>
             <user_role>1</user_role>
         </user>
         <room_type>
@@ -48,7 +46,6 @@
             <name>Pavel</name>
             <surname>Sidorov</surname>
             <patronymic />
-            <password_hash>hash_pavel_789</password_hash>
             <user_role>1</user_role>
         </user>
         <room_type>
@@ -67,7 +64,6 @@
             <name>Anna</name>
             <surname>Smirnova</surname>
             <patronymic>Ivanovna</patronymic>
-            <password_hash>hash_anna_456</password_hash>
             <user_role>1</user_role>
         </user>
         <room_type>
@@ -86,7 +82,6 @@
             <name>Ivan</name>
             <surname>Petrov</surname>
             <patronymic>Sergeevich</patronymic>
-            <password_hash>hash_ivan_123</password_hash>
             <user_role>1</user_role>
         </user>
         <room_type>
@@ -105,7 +100,6 @@
             <name>Кирилл</name>
             <surname>Б</surname>
             <patronymic>В</patronymic>
-            <password_hash>5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5</password_hash>
             <user_role>1</user_role>
         </user>
         <room_type>

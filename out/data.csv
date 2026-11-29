@@ -1,7 +1,7 @@
-﻿form_id;datastart;dataend;status;user_user_id;user_name;user_surname;user_patronymic;user_password_hash;user_user_role;room_type_room_type_id;room_type_name;room_type_description
-1;2026-11-01 10:00;2026-11-01 12:00;pending;1;Ivan;Petrov;Sergeevich;hash_ivan_123;1;2;Conference room;Room for meetings and negotiations
-2;2026-11-03 09:00;2026-11-03 18:00;accepted;2;Anna;Smirnova;Ivanovna;hash_anna_456;1;1;Office;Office room for individual or small team work
-3;2026-11-05 14:00;2026-11-05 17:00;rejected;3;Pavel;Sidorov;;hash_pavel_789;1;3;Event hall;Large room for presentations and events
-4;2026-11-10 11:00;2026-11-10 13:00;pending;2;Anna;Smirnova;Ivanovna;hash_anna_456;1;2;Conference room;Room for meetings and negotiations
-5;2026-11-12 09:00;2026-11-12 17:00;accepted;1;Ivan;Petrov;Sergeevich;hash_ivan_123;1;1;Office;Office room for individual or small team work
-6;2026-12-01 10:00;2026-12-01 12:00;accepted;5;Кирилл;Б;В;5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5;1;2;Conference room;Room for meetings and negotiations
+﻿form_id;datastart;dataend;status;user_user_id;user_name;user_surname;user_patronymic;user_user_role;room_type_room_type_id;room_type_name;room_type_description
+1;2026-11-01 10:00;2026-11-01 12:00;pending;1;Ivan;Petrov;Sergeevich;1;2;Conference room;Room for meetings and negotiations
+2;2026-11-03 09:00;2026-11-03 18:00;accepted;2;Anna;Smirnova;Ivanovna;1;1;Office;Office room for individual or small team work
+3;2026-11-05 14:00;2026-11-05 17:00;rejected;3;Pavel;Sidorov;;1;3;Event hall;Large room for presentations and events
+4;2026-11-10 11:00;2026-11-10 13:00;pending;2;Anna;Smirnova;Ivanovna;1;2;Conference room;Room for meetings and negotiations
+5;2026-11-12 09:00;2026-11-12 17:00;accepted;1;Ivan;Petrov;Sergeevich;1;1;Office;Office room for individual or small team work
+6;2026-12-01 10:00;2026-12-01 12:00;accepted;5;Кирилл;Б;В;1;2;Conference room;Room for meetings and negotiations
