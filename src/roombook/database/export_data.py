@@ -1,4 +1,3 @@
-
 import json
 import csv
 import xml.etree.ElementTree as ET
@@ -6,117 +5,19 @@ import yaml
 import sqlite3
 import os
 
-from .database import DB_PATH
+from .database import get_connection
+from ..repositories.export_repository import ExportRepository
 
 
-# Подключение к базе данных RoomBook
-def get_connection():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON")
-
-    return conn
-
-
-# Безопасное оформление названий таблиц и колонок
-def quote_identifier(name):
-    return '"' + name.replace('"', '""') + '"'
-
-
-# Получение данных из базы данных
+# Получение данных через репозиторий
 def get_data_from_database(table_name: str) -> list:
 
     conn = get_connection()
-    cursor = conn.cursor()
 
     try:
-        # Проверяем, существует ли выбранная таблица
-        cursor.execute(
-            """
-            SELECT name
-            FROM sqlite_master
-            WHERE type = 'table' AND name = ?
-            """,
-            (table_name,)
-        )
+        export_repository = ExportRepository(conn)
 
-        if cursor.fetchone() is None:
-            raise ValueError(
-                f"Таблица {table_name} не найдена"
-            )
-
-        # Узнаём все внешние ключи выбранной таблицы
-        cursor.execute(
-            f"PRAGMA foreign_key_list({quote_identifier(table_name)})"
-        )
-
-        foreign_keys = cursor.fetchall()
-
-        # Получаем все строки выбранной таблицы
-        cursor.execute(
-            f"SELECT * FROM {quote_identifier(table_name)}"
-        )
-
-        table_rows = cursor.fetchall()
-
-        result = []
-
-        for row in table_rows:
-
-            # Исключаем хеш пароля из основной записи
-            item = {
-                key: value
-                for key, value in dict(row).items()
-                if key != "password_hash"
-            }
-
-            for foreign_key in foreign_keys:
-
-                column_name = foreign_key["from"]
-                other_table = foreign_key["table"]
-                other_column = foreign_key["to"]
-
-                # Получаем ID связанной записи
-                related_id = item.pop(column_name)
-
-                # Создаём название нового ключа
-                if column_name.endswith("_id"):
-                    new_key = column_name[:-3]
-                else:
-                    new_key = other_table
-
-                # Ищем связанную запись
-                if related_id is not None:
-
-                    cursor.execute(
-                        f"""
-                        SELECT *
-                        FROM {quote_identifier(other_table)}
-                        WHERE {quote_identifier(other_column)} = ?
-                        """,
-                        (related_id,)
-                    )
-
-                    related_row = cursor.fetchone()
-
-                    if related_row is not None:
-
-                        # Исключаем хеш пароля из связанной записи
-                        item[new_key] = {
-                            key: value
-                            for key, value in dict(related_row).items()
-                            if key != "password_hash"
-                        }
-
-                    else:
-                        item[new_key] = None
-
-                else:
-                    item[new_key] = None
-
-            result.append(item)
-
-        return result
+        return export_repository.get_data_from_database(table_name)
 
     finally:
         conn.close()

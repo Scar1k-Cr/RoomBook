@@ -13,7 +13,9 @@ class ReservationRepository(BaseRepository):
             "reservation_id"
         )
 
+    # Получение бронирований конкретного пользователя
     def get_by_user(self, user_id):
+
         cursor = self.connection.execute(
             "SELECT * FROM reservations WHERE user_id = ?",
             (user_id,)
@@ -24,7 +26,9 @@ class ReservationRepository(BaseRepository):
             for row in cursor.fetchall()
         ]
 
+    # Проверка существования бронирования по заявке
     def exists_for_form(self, form):
+
         cursor = self.connection.execute(
             """
             SELECT 1
@@ -45,3 +49,28 @@ class ReservationRepository(BaseRepository):
         )
 
         return cursor.fetchone() is not None
+
+    # Создание бронирования на основании заявки
+    def create_for_form(
+        self,
+        room_id,
+        user_id,
+        datastart,
+        dataend
+    ):
+
+        cursor = self.connection.execute(
+            """
+            INSERT INTO reservations
+            (room_id, user_id, datastart, dataend)
+            VALUES (?, ?, ?, ?)
+            """,
+            (
+                room_id,
+                user_id,
+                datastart,
+                dataend
+            )
+        )
+
+        return cursor.lastrowid

@@ -1,27 +1,8 @@
 [
     {
-        "form_id": 1,
-        "datastart": "2026-11-01 10:00",
-        "dataend": "2026-11-01 12:00",
-        "status": "pending",
-        "user": {
-            "user_id": 1,
-            "name": "Ivan",
-            "surname": "Petrov",
-            "patronymic": "Sergeevich",
-            "user_role": 1
-        },
-        "room_type": {
-            "room_type_id": 2,
-            "name": "Conference room",
-            "description": "Room for meetings and negotiations"
-        }
-    },
-    {
-        "form_id": 2,
+        "reservation_id": 1,
         "datastart": "2026-11-03 09:00",
         "dataend": "2026-11-03 18:00",
-        "status": "accepted",
         "user": {
             "user_id": 2,
             "name": "Anna",
@@ -29,53 +10,17 @@
             "patronymic": "Ivanovna",
             "user_role": 1
         },
-        "room_type": {
-            "room_type_id": 1,
-            "name": "Office",
-            "description": "Office room for individual or small team work"
+        "room": {
+            "room_id": 3,
+            "name": "Conference room A",
+            "square": 45.5,
+            "room_type": 2
         }
     },
     {
-        "form_id": 3,
-        "datastart": "2026-11-05 14:00",
-        "dataend": "2026-11-05 17:00",
-        "status": "rejected",
-        "user": {
-            "user_id": 3,
-            "name": "Pavel",
-            "surname": "Sidorov",
-            "patronymic": null,
-            "user_role": 1
-        },
-        "room_type": {
-            "room_type_id": 3,
-            "name": "Event hall",
-            "description": "Large room for presentations and events"
-        }
-    },
-    {
-        "form_id": 4,
-        "datastart": "2026-11-10 11:00",
-        "dataend": "2026-11-10 13:00",
-        "status": "pending",
-        "user": {
-            "user_id": 2,
-            "name": "Anna",
-            "surname": "Smirnova",
-            "patronymic": "Ivanovna",
-            "user_role": 1
-        },
-        "room_type": {
-            "room_type_id": 2,
-            "name": "Conference room",
-            "description": "Room for meetings and negotiations"
-        }
-    },
-    {
-        "form_id": 5,
+        "reservation_id": 2,
         "datastart": "2026-11-12 09:00",
         "dataend": "2026-11-12 17:00",
-        "status": "accepted",
         "user": {
             "user_id": 1,
             "name": "Ivan",
@@ -83,17 +28,17 @@
             "patronymic": "Sergeevich",
             "user_role": 1
         },
-        "room_type": {
-            "room_type_id": 1,
-            "name": "Office",
-            "description": "Office room for individual or small team work"
+        "room": {
+            "room_id": 1,
+            "name": "Office 101",
+            "square": 18.5,
+            "room_type": 1
         }
     },
     {
-        "form_id": 6,
+        "reservation_id": 3,
         "datastart": "2026-12-01 10:00",
         "dataend": "2026-12-01 12:00",
-        "status": "accepted",
         "user": {
             "user_id": 5,
             "name": "Кирилл",
@@ -101,10 +46,11 @@
             "patronymic": "В",
             "user_role": 1
         },
-        "room_type": {
-            "room_type_id": 2,
-            "name": "Conference room",
-            "description": "Room for meetings and negotiations"
+        "room": {
+            "room_id": 3,
+            "name": "Conference room A",
+            "square": 45.5,
+            "room_type": 2
         }
     }
 ]

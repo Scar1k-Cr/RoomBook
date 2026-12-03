@@ -1,4 +1,5 @@
 
+
 class FormService:
 
     def __init__(
@@ -15,6 +16,7 @@ class FormService:
         self.room_repository = room_repository
         self.reservation_repository = reservation_repository
 
+    # Создание заявки
     def create_form(self, form):
 
         if not self.user_repository.get_by_id(form.user_id):
@@ -32,9 +34,11 @@ class FormService:
 
         return self.form_repository.create(form)
 
+    # Получение всех заявок
     def get_forms(self):
         return self.form_repository.get_all()
 
+    # Получение заявок конкретного пользователя
     def get_user_forms(self, user_id):
 
         if not self.user_repository.get_by_id(user_id):
@@ -42,6 +46,7 @@ class FormService:
 
         return self.form_repository.get_by_user(user_id)
 
+    # Изменение статуса заявки
     def change_status(self, form_id, status):
 
         allowed_statuses = [
@@ -60,16 +65,19 @@ class FormService:
 
         connection = self.form_repository.connection
 
-        if status == "accepted":
+        # Все изменения выполняются в одной транзакции
+        with connection:
 
-            with connection:
+            if status == "accepted":
 
+                # Проверяем наличие бронирования
                 exists = self.reservation_repository.exists_for_form(
                     form
                 )
 
                 if not exists:
 
+                    # Ищем свободное помещение
                     room = self.room_repository.get_available_by_type(
                         form.room_type_id,
                         form.datastart,
@@ -82,32 +90,21 @@ class FormService:
                             "на выбранное время"
                         )
 
-                    connection.execute(
-                        """
-                        INSERT INTO reservations
-                        (room_id, user_id, datastart, dataend)
-                        VALUES (?, ?, ?, ?)
-                        """,
-                        (
-                            room.room_id,
-                            form.user_id,
-                            form.datastart,
-                            form.dataend
-                        )
+                    # Создаём бронирование через репозиторий
+                    self.reservation_repository.create_for_form(
+                        room.room_id,
+                        form.user_id,
+                        form.datastart,
+                        form.dataend
                     )
 
-                connection.execute(
-                    """
-                    UPDATE forms
-                    SET status = ?
-                    WHERE form_id = ?
-                    """,
-                    (status, form_id)
-                )
-
-            form.status = status
-            return form
+            # Изменяем статус через репозиторий
+            self.form_repository.update_status(
+                form_id,
+                status
+            )
 
         form.status = status
 
-        return self.form_repository.update(form)
+        return form
+

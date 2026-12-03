@@ -1,7 +1,4 @@
-﻿form_id;datastart;dataend;status;user_user_id;user_name;user_surname;user_patronymic;user_user_role;room_type_room_type_id;room_type_name;room_type_description
-1;2026-11-01 10:00;2026-11-01 12:00;pending;1;Ivan;Petrov;Sergeevich;1;2;Conference room;Room for meetings and negotiations
-2;2026-11-03 09:00;2026-11-03 18:00;accepted;2;Anna;Smirnova;Ivanovna;1;1;Office;Office room for individual or small team work
-3;2026-11-05 14:00;2026-11-05 17:00;rejected;3;Pavel;Sidorov;;1;3;Event hall;Large room for presentations and events
-4;2026-11-10 11:00;2026-11-10 13:00;pending;2;Anna;Smirnova;Ivanovna;1;2;Conference room;Room for meetings and negotiations
-5;2026-11-12 09:00;2026-11-12 17:00;accepted;1;Ivan;Petrov;Sergeevich;1;1;Office;Office room for individual or small team work
-6;2026-12-01 10:00;2026-12-01 12:00;accepted;5;Кирилл;Б;В;1;2;Conference room;Room for meetings and negotiations
+﻿reservation_id;datastart;dataend;user_user_id;user_name;user_surname;user_patronymic;user_user_role;room_room_id;room_name;room_square;room_room_type
+1;2026-11-03 09:00;2026-11-03 18:00;2;Anna;Smirnova;Ivanovna;1;3;Conference room A;45.5;2
+2;2026-11-12 09:00;2026-11-12 17:00;1;Ivan;Petrov;Sergeevich;1;1;Office 101;18.5;1
+3;2026-12-01 10:00;2026-12-01 12:00;5;Кирилл;Б;В;1;3;Conference room A;45.5;2
